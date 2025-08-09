@@ -1,0 +1,426 @@
+/* Quitar márgenes y padding de todo */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos del cuerpo de la página */
+body {
+    font-family: Tahoma, sans-serif;
+    background: rgb(0, 19, 47);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Contenedor principal */
+.contenedor-principal {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    height: 600px;
+    background: #1e40af;
+    border-radius: 25px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    border: 1px solid #3b82f6;
+    overflow: hidden;
+}
+
+/* Carrusel que contiene los paneles */
+.carrusel {
+    display: flex;
+    width: 200%;
+    height: 100%;
+    transition: transform 0.8s ease;
+}
+
+/* Cada panel del carrusel */
+.panel {
+    width: 50%;
+    height: 100%;
+    display: flex;
+}
+
+/* Lados izquierdo y derecho */
+.lado-izq, .lado-der {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+/* Lado izquierdo (parte azul) */
+.lado-izq {
+    background: rgb(30, 64, 175);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Título de bienvenida */
+.titulo-bienvenida {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Subtítulo */
+.subtitulo {
+    font-size: 1.1rem;
+    text-align: center;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    text-shadow: 0 1px 5px rgba(0,0,0,0.2);
+}
+
+/* Botón para cambiar panel */
+.btn-cambio {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cambio:hover {
+    background: white;
+    color: #1e40af;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255,255,255,0.3);
+}
+
+/* Lado derecho (parte blanca) */
+.lado-der {
+    background: white;
+    border-left: 1px solid #3b82f6;
+}
+
+/* Formulario */
+.formulario {
+    width: 100%;
+    max-width: 350px;
+    animation: deslizarArriba 0.8s ease-out;
+}
+
+/* Título del formulario */
+.titulo-form {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1e40af;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+/* Línea debajo del título */
+.titulo-form::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: #1e40af;
+    border-radius: 2px;
+}
+
+/* Grupo de inputs */
+.grupo-input {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+/* Campos de entrada */
+.input {
+    width: 100%;
+    padding: 12px 20px;
+    border: 2px solid #e5e7eb;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: white;
+    color: #333;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #1e40af;
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(30, 64, 175, 0.2);
+}
+
+/* Etiquetas de los campos */
+.etiqueta {
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    color: #666;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    font-weight: 500;
+}
+
+/* Etiquetas cuando el campo está enfocado o tiene texto */
+.input:focus + .etiqueta,
+.input:not(:placeholder-shown) + .etiqueta {
+    top: -10px;
+    left: 15px;
+    font-size: 0.8rem;
+    color: #1e40af;
+    background: white;
+    padding: 0 8px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Botón principal */
+.btn-principal {
+    width: 100%;
+    padding: 15px;
+    background: #1e40af;
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 8px 25px rgba(30, 64, 175, 0.3);
+}
+
+.btn-principal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(30, 64, 175, 0.4);
+    background: #1d4ed8;
+}
+
+.btn-principal:active {
+    transform: translateY(-1px);
+}
+
+/* Grupo de foto */
+.grupo-foto {
+    margin-bottom: 20px;
+}
+
+/* Etiqueta de foto */
+.etiqueta-foto {
+    display: block;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+/* Contenedor del input de foto */
+.contenedor-foto {
+    position: relative;
+}
+
+/* Input de foto (oculto) */
+.input-foto {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Botón personalizado para foto */
+.btn-foto {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    border: 2px solid #e5e7eb;
+    border-radius: 15px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.btn-foto:hover {
+    border-color: #1e40af;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(30, 64, 175, 0.2);
+}
+
+/* Icono de la foto */
+.icono-foto {
+    margin-right: 8px;
+    font-size: 1.2rem;
+}
+
+/* Texto del botón de foto */
+.texto-foto {
+    color: #666;
+    font-weight: 500;
+}
+
+/* Mensajes */
+.mensaje {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    z-index: 1000;
+    animation: deslizarEntrada 0.5s ease-out;
+}
+
+.mensaje.exito {
+    background: #10b981;
+    border: 1px solid #059669;
+}
+
+.mensaje.error {
+    background: #ef4444;
+    border: 1px solid #dc2626;
+}
+
+/* Animación de entrada del formulario */
+@keyframes deslizarArriba {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animación de entrada del mensaje */
+@keyframes deslizarEntrada {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animación de salida del mensaje */
+@keyframes deslizarSalida {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+/* Estilos para celulares y tablets */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+        align-items: flex-start;
+        padding-top: 50px;
+    }
+    
+    .contenedor-principal {
+        width: 100%;
+        height: auto;
+        max-width: 400px;
+        min-height: 700px;
+    }
+    
+    .carrusel {
+        width: 100%;
+        height: 200%;
+        flex-direction: column;
+        transition: transform 0.8s ease;
+    }
+    
+    .panel {
+        width: 100%;
+        height: 50%;
+        flex-direction: column;
+    }
+    
+    .lado-izq, .lado-der {
+        width: 100%;
+        padding: 25px 20px;
+        min-height: 300px;
+    }
+    
+    .lado-der {
+        border-left: none;
+        border-top: 1px solid #3b82f6;
+    }
+    
+    .titulo-bienvenida {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+    }
+    
+    .subtitulo {
+        font-size: 1rem;
+        margin-bottom: 20px;
+    }
+    
+    .titulo-form {
+        font-size: 1.6rem;
+        margin-bottom: 25px;
+    }
+    
+    .formulario {
+        max-width: 100%;
+    }
+    
+    .input {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .etiqueta {
+        top: 12px;
+        left: 15px;
+        font-size: 0.9rem;
+    }
+    
+    .input:focus + .etiqueta,
+    .input:not(:placeholder-shown) + .etiqueta {
+        top: -8px;
+        left: 10px;
+        font-size: 0.75rem;
+        padding: 0 6px;
+    }
+    
+    .btn-principal {
+        padding: 12px;
+        font-size: 1rem;
+    }
+    
+    .btn-cambio {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+    }
+    
+    .mensaje {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        text-align: center;
+    }
+}

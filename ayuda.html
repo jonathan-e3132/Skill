@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="img/logoo.png">
+    <title>Skillia - Ayuda al Cliente</title>
+    <link rel="stylesheet" href="ayuda.css">
+
+</head>
+<body>
+    <header>
+        <a class="logo">
+            <img src="img/logoo.png" alt="Skillia Logo">
+            <span>Skillia</span>
+        </a>
+    </header>
+
+    <main>
+        <h1>Ayuda al Cliente</h1>
+        <p class="mensaje-ayuda">Si necesitas ayuda en algún aspecto, no dudes en contactarnos.</p>
+        <div class="enlaces-sociales">
+            <a target="_blank" href="https://www.instagram.com/  /" aria-label="Instagram"> Instagram<i class="fab fa-instagram"></i></a>
+            <a target="_blank" href="https://www.facebook.com/  /" aria-label="Facebook">Facebook<i class="fab fa-facebook-f"></i></a>
+            <a target="_blank" href="mailto:herj071117hmcrjna9@soycecytem.mx" aria-label="Email">Email<i class="far fa-envelope"></i></a>
+            <a target="_blank" href="https://wa.me/525582144627" aria-label="WhatsApp">WhatsApp<i class="fab fa-whatsapp"></i></a>
+        </div>
+
+        <div class="seccion-faq">
+            <h2>Preguntas Frecuentes</h2>
+
+            <div class="item-faq">
+                <div class="pregunta-faq">
+                ¿Qué es Skillia?
+                <span class="icono-toggle">+</span>
+                </div>
+                <div class="respuesta-faq">
+                Skillia es una plataforma digital donde las personas pueden enseñar 
+                y aprender habilidades de manera flexible y segura. Los usuarios pueden 
+                vender su tiempo como expertos o intercambiar conocimientos en forma de 
+                trueque, sin dinero. Así, se crea una comunidad que democratiza el aprendizaje 
+                y promueve la colaboración entre personas.
+                </div>
+            </div>
+
+            <div class="item-faq">
+                <div class="pregunta-faq">
+                    ¿Cuáles son los servicios que ofrece Skillia?
+                    <span class="icono-toggle">+</span>
+                </div>
+                <div class="respuesta-faq">
+                    Skillia ofrece servicios como:
+                    <ul>
+                        <li>Registro y perfil personalizado</li>
+                        <li>Marketplace de habilidades</li>
+                        <li>Modalidad de compra de tiempo de enseñanza</li>
+                        <li>Trueque de habilidades</li>
+                        <li>Sistema de valoración y reputación</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+    <script>
+        document.querySelectorAll('.pregunta-faq').forEach(pregunta => {
+            pregunta.addEventListener('click', () => {
+                const respuesta = pregunta.nextElementSibling;
+                const icono = pregunta.querySelector('.icono-toggle');
+                
+                pregunta.classList.toggle('activa');
+                respuesta.classList.toggle('activa');
+                icono.textContent = respuesta.classList.contains('activa') ? '-' : '+';
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const encabezado = document.querySelector('header');
+            encabezado.classList.toggle('desplazado', window.scrollY > 10);
+        });
+    </script>
+</body>
+</html>

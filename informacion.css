@@ -1,0 +1,902 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8fafc;
+    line-height: 1.6;
+    color: #334155;
+}
+
+
+/* Cabecera */
+.cabecera {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.barra-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.seccion-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #3b82f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    overflow: hidden;
+}
+
+/* Estilos para la imagen del logo */
+.logo-imagen {
+    width: 70px;
+    height: 70px;
+    margin-right: 10px;
+    border-radius: 45%;
+}
+
+.nombre-marca {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+    text-decoration: none;
+}
+
+.menu-nav {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+.item-nav {
+    position: relative;
+}
+
+.enlace-nav {
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.enlace-nav:hover {
+    color: #3b82f6;
+    background-color: #eff6ff;
+}
+
+
+/* Menu desplegable */
+.menu-desplegable {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 200px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    padding: 0.5rem 0;
+    z-index: 1001;
+    display: none;
+}
+
+.item-nav:hover .menu-desplegable {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    display: block;
+}
+
+.item-desplegable {
+    padding: 0.75rem 1.5rem;
+    color: #475569;
+    text-decoration: none;
+    display: block;
+    transition: all 0.2s ease;
+}
+
+.item-desplegable:hover {
+    background-color: #f1f5f9;
+    color: #3b82f6;
+}
+
+.seccion-usuario {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.info-usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.info-usuario:hover {
+    background-color: #f8fafc;
+}
+
+.avatar-usuario {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #8b5cf6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Estilos para foto de perfil del usuario */
+.foto-perfil-usuario {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Fondo morado cuando no hay foto de perfil del usuario */
+.avatar-sin-foto {
+    width: 100%;
+    height: 100%;
+    background-color: #8b5cf6;
+    border-radius: 50%;
+}
+
+.nombre-usuario {
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.boton-salir {
+    background-color: #ef4444;
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.boton-salir:hover {
+    background-color: #dc2626;
+    transform: translateY(-1px);
+}
+
+
+/* Boton menu movil */
+.boton-menu {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #64748b;
+    cursor: pointer;
+}
+
+
+/* Contenido principal */
+.contenido-principal {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: calc(100vh - 160px);
+}
+
+.titulo-pagina {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.titulo-pagina h1 {
+    font-size: 2.5rem;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.titulo-pagina p {
+    color: #64748b;
+    font-size: 1.1rem;
+}
+
+
+/* Seccion de filtros */
+.seccion-filtros {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.seccion-filtros h3 {
+    margin-bottom: 1rem;
+    color: #1e293b;
+}
+
+.botones-filtro {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.boton-filtro {
+    padding: 8px 16px;
+    border: 2px solid #007bff;
+    background: white;
+    color: #007bff;
+    border-radius: 20px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.boton-filtro:hover {
+    background: #007bff;
+    color: white;
+}
+
+.boton-filtro.activo {
+    background: #007bff;
+    color: white;
+}
+
+#info-filtro {
+    margin-top: 1rem;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+#filtro-activo {
+    font-weight: 500;
+    color: #3b82f6;
+}
+
+
+/* Cuadricula de habilidades */
+.cuadricula-habilidades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.tarjeta-habilidad {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.tarjeta-habilidad:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta-habilidad.oculto {
+    display: none !important;
+}
+
+.cabecera-tarjeta {
+    padding: 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.titulo-habilidad {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.categoria-habilidad {
+    display: inline-block;
+    background-color: #eff6ff;
+    color: #3b82f6;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.cuerpo-tarjeta {
+    padding: 1.5rem;
+}
+
+.descripcion-habilidad {
+    color: #64748b;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.info-habilidad {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.precio-habilidad {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #059669;
+}
+
+.precio-habilidad.gratis {
+    color: #8b5cf6;
+}
+
+.tipo-habilidad {
+    background-color: #f3f4f6;
+    color: #6b7280;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+}
+
+.instructor-habilidad {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #64748b;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.avatar-instructor {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #8b5cf6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Estilos para foto de perfil del instructor */
+.foto-perfil-instructor {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Fondo morado cuando no hay foto de perfil del instructor */
+.avatar-instructor-sin-foto {
+    width: 100%;
+    height: 100%;
+    background-color: #8b5cf6;
+    border-radius: 50%;
+}
+
+.boton-accion {
+    width: 100%;
+    background-color: #3b82f6;
+    color: white;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.boton-accion:hover {
+    background-color: #2563eb;
+    transform: translateY(-1px);
+}
+
+/* Modal para agendar clases */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-contenido {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideIn 0.3s ease;
+    margin: 20px;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+    border-radius: 12px 12px 0 0;
+}
+
+.modal-cabecera h2 {
+    color: #1e293b;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.cerrar-modal {
+    font-size: 2rem;
+    color: #64748b;
+    cursor: pointer;
+    background: none;
+    border: none;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.cerrar-modal:hover {
+    background-color: #f1f5f9;
+    color: #ef4444;
+    transform: rotate(90deg);
+}
+
+#formAgendar {
+    padding: 2rem;
+}
+
+.campo-form {
+    margin-bottom: 1.5rem;
+}
+
+.campo-form label {
+    display: block;
+    color: #374151;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.info-habilidad-modal {
+    background-color: #eff6ff;
+    color: #1e40af;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    border-left: 4px solid #3b82f6;
+    margin: 0;
+}
+
+.campo-form select,
+.campo-form input[type="datetime-local"],
+.campo-form input[type="number"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: white;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.campo-form select:focus,
+.campo-form input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    background-color: #fefefe;
+}
+
+.campo-form select:hover,
+.campo-form input:hover {
+    border-color: #9ca3af;
+}
+
+/* Estilos especiales para el input de número */
+.campo-form input[type="number"] {
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Estilos para el total a pagar */
+.total-precio {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: white;
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 0;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+    border: 3px solid #34d399;
+}
+
+/* Si es trueque, cambiar a color morado */
+.total-precio.trueque {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    border-color: #c4b5fd;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+/* Botones del modal */
+.botones-modal {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.boton-cancelar,
+.boton-confirmar {
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.boton-cancelar {
+    background-color: #f3f4f6;
+    color: #6b7280;
+    border: 2px solid #d1d5db;
+}
+
+.boton-cancelar:hover {
+    background-color: #e5e7eb;
+    color: #374151;
+    border-color: #9ca3af;
+    transform: translateY(-1px);
+}
+
+.boton-confirmar {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    border: 2px solid #2563eb;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.boton-confirmar:hover {
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+.boton-confirmar:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+/* Mensajes de éxito y error */
+.mensaje-exito,
+.mensaje-error {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    position: relative;
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.mensaje-exito {
+    background-color: #d1fae5;
+    color: #065f46;
+    border-left: 4px solid #10b981;
+}
+
+.mensaje-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid #ef4444;
+}
+
+/* Responsive para el modal */
+@media (max-width: 768px) {
+    .modal-contenido {
+        width: 95%;
+        margin: 10px;
+        max-height: 95vh;
+    }
+    
+    .modal-cabecera {
+        padding: 1rem 1.5rem;
+    }
+    
+    .modal-cabecera h2 {
+        font-size: 1.3rem;
+    }
+    
+    #formAgendar {
+        padding: 1.5rem;
+    }
+    
+    .botones-modal {
+        flex-direction: column;
+    }
+    
+    .boton-cancelar,
+    .boton-confirmar {
+        width: 100%;
+    }
+    
+    .total-precio {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-contenido {
+        width: 98%;
+        margin: 5px;
+    }
+    
+    .modal-cabecera {
+        padding: 0.75rem 1rem;
+    }
+    
+    #formAgendar {
+        padding: 1rem;
+    }
+    
+    .campo-form {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Efectos adicionales para mejorar la experiencia */
+.campo-form select option {
+    padding: 0.5rem;
+}
+
+/* Animación para cuando se actualiza el total */
+.total-precio.actualizado {
+    animation: pulseTotal 0.5s ease;
+}
+
+@keyframes pulseTotal {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Estilo para inputs inválidos */
+.campo-form input:invalid,
+.campo-form select:invalid {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* Estilo para inputs válidos */
+.campo-form input:valid,
+.campo-form select:valid {
+    border-color: #10b981;
+}
+
+
+/* Sin habilidades */
+.sin-habilidades {
+    text-align: center;
+    padding: 3rem;
+    color: #64748b;
+    background: white;
+    border-radius: 12px;
+    margin-top: 2rem;
+}
+
+.sin-habilidades h3 {
+    margin-bottom: 1rem;
+    color: #1e293b;
+}
+
+.sin-habilidades p {
+    margin-bottom: 1rem;
+}
+
+
+
+
+/* Pie de pagina */
+.pie-pagina {
+    background-color: #1e293b;
+    color: white;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+.contenido-pie {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.seccion-pie h3 {
+    color: white;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.seccion-pie p, .seccion-pie a {
+    color: #94a3b8;
+    text-decoration: none;
+    line-height: 1.8;
+}
+
+.seccion-pie a:hover {
+    color: #3b82f6;
+}
+
+.pie-inferior {
+    border-top: 1px solid #334155;
+    text-align: center;
+    padding: 1rem 2rem;
+    margin-top: 2rem;
+    color: #94a3b8;
+}
+
+
+/* Responsive - Movil */
+@media (max-width: 768px) {
+    .barra-nav {
+        padding: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .menu-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        margin-top: 1rem;
+        gap: 0.5rem;
+        background: white;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 1rem;
+    }
+
+    .menu-nav.activo {
+        display: flex;
+    }
+
+    .boton-menu {
+        display: block;
+        order: 2;
+    }
+
+    .seccion-usuario {
+        order: 3;
+        gap: 0.5rem;
+    }
+
+    .boton-salir {
+        display: none;
+    }
+
+    .nombre-usuario {
+        display: none;
+    }
+
+    .titulo-pagina h1 {
+        font-size: 2rem;
+    }
+
+    .contenido-principal {
+        padding: 1rem;
+    }
+
+    .cuadricula-habilidades {
+        grid-template-columns: 1fr;
+    }
+
+    .botones-filtro {
+        gap: 5px;
+    }
+
+    .boton-filtro {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+
+    .contenido-pie {
+        padding: 0 1rem;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .seccion-filtros {
+        padding: 1rem;
+    }
+}
